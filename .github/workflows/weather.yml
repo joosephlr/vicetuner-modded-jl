@@ -1,0 +1,10 @@
+name: Weather tests
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cc -std=c11 -Wall -Wextra -Werror tests/weather_cycle.c -o /tmp/weather && /tmp/weather
